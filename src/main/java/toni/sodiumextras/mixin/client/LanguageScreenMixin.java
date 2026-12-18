@@ -15,7 +15,12 @@ import toni.sodiumextras.feature.Stats;
 /*@Mixin(net.minecraft.client.gui.screens.LanguageSelectScreen.class)
 *///?}
 public abstract class LanguageScreenMixin {
+    //? if >=1.20 {
     @Redirect(method = "onDone", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;reloadResourcePacks()Ljava/util/concurrent/CompletableFuture;"))
+    //?} else {
+    /*// 1.19.2: the Done button's handler, a lambda in init(); m_96098_ is its SRG name (the refmap has no lambdas)
+    @Redirect(method = {"lambda$init$0", "m_96098_"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;reloadResourcePacks()Ljava/util/concurrent/CompletableFuture;"))
+    *///?}
     private CompletableFuture<Void> sodium_extras$fastLanguageReload(Minecraft minecraft) {
         if (!ExtrasConfig.fastLanguageReload.get()) return minecraft.reloadResourcePacks();
         minecraft.getLanguageManager().onResourceManagerReload(minecraft.getResourceManager());

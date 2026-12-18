@@ -1,5 +1,8 @@
 package toni.sodiumextras.compat;
 
+// Not on Forge: Embeddium's own API gives the pages there (EmbeddiumOptionsPage).
+//? if !forge {
+
 import java.util.Locale;
 import java.util.function.IntFunction;
 import net.minecraft.network.chat.Component;
@@ -176,3 +179,4 @@ public final class OptionsPage {
             .setStorageHandler(ExtrasConfig::save);
     }
 }
+//?}

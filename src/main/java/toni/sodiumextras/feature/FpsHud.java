@@ -20,7 +20,13 @@ public final class FpsHud {
     }
 
     private static String label(String key, String fallback) {
+        //? if >=1.20 {
         return Component.translatableWithFallback("sodium.extras.options.displayfps." + key, fallback).getString();
+        //?} else {
+        /*net.minecraft.locale.Language language = net.minecraft.locale.Language.getInstance();
+        String fullKey = "sodium.extras.options.displayfps." + key;
+        return language.has(fullKey) ? language.getOrDefault(fullKey) : fallback;
+        *///?}
     }
 
     private static ChatFormatting colorByLow(int fps) {
@@ -53,7 +59,11 @@ public final class FpsHud {
         var system = ExtrasConfig.fpsDisplaySystemMode.get();
         if (mode.off() && system.off()) return null;
 
+        //? if >=1.20 {
         int fps = mc.getFps();
+        //?} else {
+        /*int fps = toni.sodiumextras.mixin.client.MinecraftFpsAccessor.sodium_extras$getFps();
+        *///?}
         FPS_HISTORY.addLast(fps);
         if (FPS_HISTORY.size() > HISTORY) FPS_HISTORY.removeFirst();
 
@@ -111,7 +121,11 @@ public final class FpsHud {
         int marginSetting = ExtrasConfig.fpsDisplayMargin.get();
         float margin = scale > 0 ? marginSetting / (float) scale : marginSetting;
         int width = mc.font.width(text);
+        //? if >=1.20 {
         float maxX = graphics.guiWidth() - width;
+        //?} else {
+        /*float maxX = mc.getWindow().getGuiScaledWidth() - width;
+        *///?}
         int x = (int) switch (ExtrasConfig.fpsDisplayGravity.get()) {
             case LEFT -> margin;
             case CENTER -> maxX / 2;
@@ -120,12 +134,18 @@ public final class FpsHud {
         int y = (int) margin;
 
         if (ExtrasConfig.fpsDisplayShadow.get()) {
+            //? if >=1.20 {
             graphics.fill(x - 2, y - 2, x + width + 2, y + mc.font.lineHeight + 1, 0x90505050);
+            //?} else {
+            /*net.minecraft.client.gui.GuiComponent.fill(graphics, x - 2, y - 2, x + width + 2, y + mc.font.lineHeight + 1, 0x90505050);
+            *///?}
         }
         //? if >=26.1 {
         graphics.text(mc.font, text, x, y, 0xFFFFFFFF, true);
-        //?} else {
+        //?} else if >=1.20 {
         /*graphics.drawString(mc.font, text, x, y, 0xFFFFFFFF, true);
+        *///?} else {
+        /*mc.font.drawShadow(graphics, text, x, y, 0xFFFFFFFF);
         *///?}
         Stats.lastHudText = ChatFormatting.stripFormatting(text);
         Stats.count("hud");
