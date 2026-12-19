@@ -103,10 +103,31 @@ public final class ExtrasConfig {
     public static final BoolValue fastLanguageReload = new BoolValue("others", "fastLanguageReload", true,
         "Toggles fast language reload", "Only the language is loaded again instead of every resource");
 
+    // zoom (Forge only: the key, events and mixin are in feature/Zoom)
+    public static final EnumValue<ZoomKeyMode> zoomKeyMode = new EnumValue<>("zoom", "keyMode", ZoomKeyMode.HOLD,
+        "How the zoom key works", "HOLD - zoom while the key is held", "TOGGLE - press to zoom in, press again to zoom out",
+        "PERSISTENT - always zoomed in, the key resets the zoom level");
+    public static final EnumValue<ZoomTransition> zoomTransition = new EnumValue<>("zoom", "transition", ZoomTransition.SMOOTH,
+        "How the view moves into and out of the zoom");
+    public static final BoolValue zoomScrolling = new BoolValue("zoom", "scrolling", true,
+        "The mouse wheel changes the zoom level while zoomed in");
+    public static final BoolValue zoomLowerSensitivity = new BoolValue("zoom", "lowerSensitivity", true,
+        "Mouse sensitivity goes down with the zoom level");
+    public static final EnumValue<ZoomCinematic> zoomCinematicCamera = new EnumValue<>("zoom", "cinematicCamera", ZoomCinematic.OFF,
+        "Cinematic camera while zoomed in", "VANILLA - the game's smooth camera", "MULTIPLIED - smooth camera and sensitivity lowered by the zoom level");
+    public static final IntValue zoomLevel = new IntValue("zoom", "level", 4, 2, 50,
+        "How many times the view is magnified when the zoom starts");
+
     private ExtrasConfig() {
     }
 
     public enum AttachMode { ATTACH, REPLACE, OFF }
+
+    public enum ZoomKeyMode { HOLD, TOGGLE, PERSISTENT }
+
+    public enum ZoomTransition { OFF, LINEAR, SMOOTH }
+
+    public enum ZoomCinematic { OFF, VANILLA, MULTIPLIED }
 
     public enum FPSDisplayMode {
         OFF, SIMPLE, ADVANCED;
@@ -396,7 +417,7 @@ public final class ExtrasConfig {
     }
 
     /**
-     * Rubidium Extra's settings, as far as this mod has them (zoom, chunk fade-in and the JEI option are not here).
+     * Rubidium Extra's settings, as far as this mod has them (the zoom overlay, chunk fade-in and the JEI option are not here).
      * Rubidium Extra's names: [Settings.Misc], [Settings."FPS Counter"], [Settings."Entity Distance"], [Settings."True Darkness"].
      */
     static void importRubidiumExtras(List<String> lines) {
@@ -415,6 +436,13 @@ public final class ExtrasConfig {
         take(old, distance + "(TileEntity) Max Vertical Render Distance [Raw, Default 32]", tileEntityCullingDistanceY);
         take(old, distance + "(Entity) Max Horizontal Render Distance [Squared, Default 64^2]", entityCullingDistanceX);
         take(old, distance + "(Entity) Max Vertical Render Distance [Raw, Default 32]", entityCullingDistanceY);
+
+        String zoom = "Settings.Zoom.";
+        take(old, zoom + "Lower Zoom Sensitivity", zoomLowerSensitivity);
+        take(old, zoom + "Zoom Scrolling Enabled", zoomScrolling);
+        take(old, zoom + "Zoom Transition Mode (OFF, LINEAR, SMOOTH)", zoomTransition);
+        take(old, zoom + "Zoom Transition Mode (TOGGLE, HOLD, PERSISTENT)", zoomKeyMode);
+        take(old, zoom + "Cinematic Camera Mode (OFF, VANILLA, MULTIPLIED)", zoomCinematicCamera);
 
         // True Darkness: an on/off switch and a level there, one setting with OFF here (REALLY_DARK is TOTAL_DARKNESS)
         String use = old.get(darkness + "Use True Darkness");

@@ -5,7 +5,10 @@
 - Minecraft 1.19.2 (Forge), for Embeddium 0.3 packs such as Valhelsia 5
 - On Forge the settings pages come from Embeddium's own options API: Sodium Options API is not needed there
 - Settings from Rubidium Extra's `rubidium_extras.toml` are taken over the first time, when there is no
-  `sodiumextras-client.toml` yet (zoom, chunk fade-in and the JEI option are not part of this mod)
+  `sodiumextras-client.toml` yet (the zoom overlay, chunk fade-in and the JEI option are not part of this mod)
+- Zoom on Forge, as in Rubidium Extra: a key (C by default; hold, toggle or persistent), the mouse wheel changes the
+  level, off/linear/smooth transition, lower mouse sensitivity and an optional cinematic camera. Its settings are on the
+  Quality page and are taken over from Rubidium Extra
 
 ## 2.0.1
 

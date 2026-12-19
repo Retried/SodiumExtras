@@ -4,11 +4,13 @@ package toni.sodiumextras.platform.forge;
 //? forge {
 /*import toni.sodiumextras.SodiumExtras;
 import toni.sodiumextras.SodiumExtrasClient;
+import toni.sodiumextras.feature.Zoom;
 import toni.sodiumextras.platform.Platform;
 import java.nio.file.Path;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
 
@@ -16,7 +18,10 @@ import net.minecraftforge.fml.loading.FMLPaths;
 public final class ForgeEntry implements Platform {
     public ForgeEntry() {
         SodiumExtras.init(this);
-        if (isClient()) SodiumExtrasClient.init();
+        if (isClient()) {
+            SodiumExtrasClient.init();
+            Zoom.register(FMLJavaModLoadingContext.get().getModEventBus());
+        }
     }
 
     @Override
