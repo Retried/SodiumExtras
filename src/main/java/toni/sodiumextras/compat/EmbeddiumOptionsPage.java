@@ -85,7 +85,17 @@ public final class EmbeddiumOptionsPage {
                     intOption("cloud_height", "clouds.height", ExtrasConfig.cloudsHeight, 64, 364, 4, BLOCKS, null)),
                 group("text",
                     toggle("font_shadows", "fontshadow", ExtrasConfig.fontShadows, OptionImpact.VARIES),
-                    toggle("fast_language_reload", "others.languagescreen.fastreload", ExtrasConfig.fastLanguageReload, null))));
+                    toggle("fast_language_reload", "others.languagescreen.fastreload", ExtrasConfig.fastLanguageReload, null)),
+                group("zoom",
+                    enumOption("zoom_key_mode", "zoom.keymode", ExtrasConfig.ZoomKeyMode.class, ExtrasConfig.zoomKeyMode,
+                        mode -> text("zoom.keymode." + mode.name().toLowerCase(Locale.ROOT)), null),
+                    intOption("zoom_level", "zoom.level", ExtrasConfig.zoomLevel, 2, 50, 1, value -> Component.literal(value + "x"), null),
+                    enumOption("zoom_transition", "zoom.transition", ExtrasConfig.ZoomTransition.class, ExtrasConfig.zoomTransition,
+                        mode -> mode == ExtrasConfig.ZoomTransition.OFF ? text("common.off") : text("zoom.transition." + mode.name().toLowerCase(Locale.ROOT)), null),
+                    toggle("zoom_scrolling", "zoom.scrolling", ExtrasConfig.zoomScrolling, null),
+                    toggle("zoom_lower_sensitivity", "zoom.sensitivity", ExtrasConfig.zoomLowerSensitivity, null),
+                    enumOption("zoom_cinematic", "zoom.cinematic", ExtrasConfig.ZoomCinematic.class, ExtrasConfig.zoomCinematicCamera,
+                        mode -> mode == ExtrasConfig.ZoomCinematic.OFF ? text("common.off") : text("zoom.cinematic." + mode.name().toLowerCase(Locale.ROOT)), null))));
 
             event.addPage(page("darkness", "darkness.page",
                 group("mode",
