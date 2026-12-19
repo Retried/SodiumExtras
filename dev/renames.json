@@ -2,5 +2,9 @@
   {"regex": "\\bIdentifier\\b", "to": "ResourceLocation", "when": "<1.21.11"},
   {"regex": "\\bGuiGraphicsExtractor\\b", "to": "GuiGraphics", "when": "<26.1"},
   {"from": "renderer.mainCamera()", "to": "renderer.getMainCamera()", "when": "<26.3"},
-  {"from": "Math.clamp(", "to": "Mth.clamp(", "when": "<26.4"}
+  {"from": "Math.clamp(", "to": "Mth.clamp(", "when": "<26.4"},
+  {"regex": "net\\.minecraft\\.client\\.gui\\.GuiGraphics\\b", "to": "com.mojang.blaze3d.vertex.PoseStack", "when": "<1.20"},
+  {"regex": "\\bGuiGraphics\\b", "to": "PoseStack", "when": "<1.20"},
+  {"regex": "net\\.minecraft\\.core\\.registries\\.BuiltInRegistries\\b", "to": "net.minecraft.core.Registry", "when": "<1.19.3"},
+  {"regex": "\\bBuiltInRegistries\\b", "to": "Registry", "when": "<1.19.3"}
 ]

@@ -358,9 +358,89 @@ public final class ExtrasConfig {
             } catch (IOException | RuntimeException e) {
                 SodiumExtras.LOG.warn("Could not read {}, using the defaults", file, e);
             }
+        } else {
+            Path rubidiumExtras = Platform.get().configDir().resolve(RUBIDIUM_EXTRAS_FILE);
+            if (Files.isRegularFile(rubidiumExtras)) {
+                try {
+                    importRubidiumExtras(Files.readAllLines(rubidiumExtras, StandardCharsets.UTF_8));
+                    SodiumExtras.LOG.info("Took the settings from {} (Rubidium Extra) into {}", RUBIDIUM_EXTRAS_FILE, FILE_NAME);
+                } catch (IOException | RuntimeException e) {
+                    SodiumExtras.LOG.warn("Could not read {}, using the defaults", rubidiumExtras, e);
+                }
+            }
         }
         revision++;
         save();
+    }
+
+    /** Rubidium Extra's settings file (1.19.2 packs such as Valhelsia 5 ship one): read once, when there is no file of ours yet. */
+    public static final String RUBIDIUM_EXTRAS_FILE = "rubidium_extras.toml";
+
+    /** "table.key" -> the text after '=' (quotes removed), for every key in a TOML file of the kind these mods write. */
+    static Map<String, String> entries(List<String> lines) {
+        Map<String, String> entries = new LinkedHashMap<>();
+        String table = "";
+        for (String rawLine : lines) {
+            String line = stripComment(rawLine).trim();
+            if (line.isEmpty()) continue;
+            if (line.startsWith("[") && line.endsWith("]") && !line.contains("=")) {
+                table = line.substring(1, line.length() - 1).trim().replace("\"", "");
+                continue;
+            }
+            int eq = line.indexOf('=');
+            if (eq < 0) continue;
+            String key = unquote(line.substring(0, eq).trim());
+            entries.put(table.isEmpty() ? key : table + "." + key, unquote(line.substring(eq + 1).trim()));
+        }
+        return entries;
+    }
+
+    /**
+     * Rubidium Extra's settings, as far as this mod has them (zoom, chunk fade-in and the JEI option are not here).
+     * Rubidium Extra's names: [Settings.Misc], [Settings."FPS Counter"], [Settings."Entity Distance"], [Settings."True Darkness"].
+     */
+    static void importRubidiumExtras(List<String> lines) {
+        Map<String, String> old = entries(lines);
+        String misc = "Settings.Misc.", fps = "Settings.FPS Counter.", distance = "Settings.Entity Distance.";
+        String darkness = "Settings.True Darkness.", advanced = darkness + "Advanced.", dimensions = darkness + "Dimension Settings.";
+
+        take(old, misc + "Cloud Height [Raw, Default 256]", cloudsHeight);
+        take(old, misc + "Render Fog", fog);
+        take(old, misc + "Use Borderless Fullscreen", fullScreen);
+        take(old, fps + "Display FPS Counter (OFF, SIMPLE, ADVANCED)", fpsDisplayMode);
+        take(old, fps + "FPS Counter Distance", fpsDisplayMargin);
+        take(old, distance + "Enable Max Distance Checks", entityDistanceCulling);
+        take(old, distance + "Enable Max Distance Checks", tileEntityDistanceCulling);
+        take(old, distance + "(TileEntity) Max Horizontal Render Distance [Squared, Default 64^2]", tileEntityCullingDistanceX);
+        take(old, distance + "(TileEntity) Max Vertical Render Distance [Raw, Default 32]", tileEntityCullingDistanceY);
+        take(old, distance + "(Entity) Max Horizontal Render Distance [Squared, Default 64^2]", entityCullingDistanceX);
+        take(old, distance + "(Entity) Max Vertical Render Distance [Raw, Default 32]", entityCullingDistanceY);
+
+        // True Darkness: an on/off switch and a level there, one setting with OFF here (REALLY_DARK is TOTAL_DARKNESS)
+        String use = old.get(darkness + "Use True Darkness");
+        if ("false".equalsIgnoreCase(use)) {
+            darknessMode.set(DarknessMode.OFF);
+        } else if ("true".equalsIgnoreCase(use)) {
+            String level = old.getOrDefault(darkness + "Darkness Setting (PITCH_BLACK, REALLY_DARK, DARK, DIM)", "DARK");
+            darknessMode.parse(level.equalsIgnoreCase("REALLY_DARK") ? "TOTAL_DARKNESS" : level);
+        }
+        take(old, advanced + "Only Effect Block Lighting", darknessBlockLightOnly);
+        String ignoreMoon = old.get(advanced + "Ignore Moon Light");
+        if (ignoreMoon != null) darknessAffectedByMoonPhase.parse(String.valueOf(!Boolean.parseBoolean(ignoreMoon)));
+        take(old, advanced + "Minimum Moon Brightness (0->1)", darknessNewMoonBright);
+        take(old, advanced + "Maximum Moon Brightness (0->1)", darknessFullMoonBright);
+        take(old, dimensions + "Dark Overworld?", darknessOnOverworld);
+        take(old, dimensions + "Dark By Default?", darknessByDefault);
+        take(old, dimensions + "Dark Nether?", darknessOnNether);
+        take(old, dimensions + "Dark Nether Fog Brightness (0->1)", darknessNetherFogBright);
+        take(old, dimensions + "Dark End?", darknessOnEnd);
+        take(old, dimensions + "Dark End Fog Brightness (0->1)", darknessEndFogBright);
+        take(old, dimensions + "Dark If No Skylight?", darknessOnNoSkyLight);
+    }
+
+    private static void take(Map<String, String> entries, String key, Value<?> value) {
+        String text = entries.get(key);
+        if (text != null) value.parse(text.toLowerCase(Locale.ROOT));
     }
 
     static void read(List<String> lines) {

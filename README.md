@@ -3,8 +3,10 @@
 Small, switchable client tweaks for Sodium and Embeddium: an FPS counter, borderless fullscreen, fog and font shadow
 toggles, cloud height, entity and block entity distance culling, and True Darkness.
 
-For Minecraft 26.4.1, 26.1.2, 1.21.1 (Fabric, NeoForge) and 1.20.1 (Fabric, Forge). Needs no other mod; with
-[Sodium Options API](https://modrinth.com/mod/sodium-options-api) installed the tweaks get pages in the video settings.
-Settings are stored in `config/sodiumextras-client.toml`.
+For Minecraft 26.4.1, 26.1.2, 1.21.1 (Fabric, NeoForge), 1.20.1 (Fabric, Forge) and 1.19.2 (Forge). Needs no other
+mod. The tweaks get pages in the video settings through Embeddium's own options API on Forge, and with
+[Sodium Options API](https://modrinth.com/mod/sodium-options-api) installed on the other loaders.
+Settings are stored in `config/sodiumextras-client.toml`; a pack coming from Rubidium Extra keeps its settings, which are
+read once from `config/rubidium_extras.toml`.
 
 Build every target with `./gradlew dist`. See `CHANGELOG.md` for changes.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Minecraft 1.19.2 (Forge), for Embeddium 0.3 packs such as Valhelsia 5
+- On Forge the settings pages come from Embeddium's own options API: Sodium Options API is not needed there
+- Settings from Rubidium Extra's `rubidium_extras.toml` are taken over the first time, when there is no
+  `sodiumextras-client.toml` yet (zoom, chunk fade-in and the JEI option are not part of this mod)
+
 ## 2.0.1
 
 - Updated to 26.4.1
