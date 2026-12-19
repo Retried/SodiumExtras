@@ -9,6 +9,8 @@
 - Zoom on Forge, as in Rubidium Extra: a key (C by default; hold, toggle or persistent), the mouse wheel changes the
   level, off/linear/smooth transition, lower mouse sensitivity and an optional cinematic camera. Its settings are on the
   Quality page and are taken over from Rubidium Extra
+- Fixed a crash on start in big packs (Valhelsia 5): the darker Nether/End fog no longer needs one exact call in
+  the fog code that other mods change
 
 ## 2.0.1
 

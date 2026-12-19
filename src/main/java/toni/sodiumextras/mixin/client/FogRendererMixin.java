@@ -84,7 +84,7 @@ public abstract class FogRendererMixin {
     @Shadow private static float fogGreen;
     @Shadow private static float fogBlue;
 
-    @Inject(method = "setupFog", at = @At("TAIL"))
+    @Inject(method = "setupFog", at = @At("TAIL"), require = 0)
     private static void sodium_extras$fog(Camera camera, net.minecraft.client.renderer.FogRenderer.FogMode mode, float farPlaneDistance, boolean nearFog, float partialTick, CallbackInfo ci) {
         if (ExtrasConfig.fog.get() || !sodium_extras$airFog(camera)) return;
         RenderSystem.setShaderFogStart(-8.0F);
@@ -93,13 +93,17 @@ public abstract class FogRendererMixin {
         Stats.count("fog");
     }
 
-    @Inject(method = "setupColor", at = @At(value = "INVOKE", ordinal = 1, remap = false, target = "Lcom/mojang/blaze3d/systems/RenderSystem;clearColor(FFFF)V"))
+    // At TAIL and not before the second RenderSystem.clearColor call: other mods in big packs change that call
+    // (or the code around it), and an INVOKE/ordinal target that is gone stopped the game from starting. The clear
+    // colour is set again here with the darker values, which is what the old injection point achieved.
+    @Inject(method = "setupColor", at = @At("TAIL"), require = 0)
     private static void sodium_extras$darkFog(Camera camera, float partialTick, net.minecraft.client.multiplayer.ClientLevel level, int renderDistance, float bossColorModifier, CallbackInfo ci) {
         double brightness = Darkness.fogBrightness(level);
         if (brightness == 1) return;
         fogRed = Darkness.darkFog(fogRed, brightness);
         fogGreen = Darkness.darkFog(fogGreen, brightness);
         fogBlue = Darkness.darkFog(fogBlue, brightness);
+        RenderSystem.clearColor(fogRed, fogGreen, fogBlue, 0.0F);
         Stats.count("dark_fog");
     }
     *///?}
