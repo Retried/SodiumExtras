@@ -15,6 +15,9 @@
 - 1.19.2: "Hide JEI and EMI Until Searching" (Details page, shown when JEI or EMI is installed): the item lists of JEI
   and EMI stay empty until something is typed into their search; a space shows everything. Taken over from Rubidium
   Extra's "Hide JEI Until Searching"
+- 1.19.2: fixed water, lava, portals, sea lanterns and other animated textures (also items) showing the missing
+  texture in the real game with 2.1.0: the animation switch no longer uses a mixin into the game's private animation
+  class, whose field names differ outside the development environment
 - Fixed the build of compile-time stubs for optional mods (dev/stubs)
 - Fixed a crash on start in big packs (Valhelsia 5): the darker Nether/End fog no longer needs one exact call in
   the fog code that other mods change
