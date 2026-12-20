@@ -55,4 +55,7 @@ tasks.register<JavaCompile>("compatStubs") {
     classpath = files()
     destinationDirectory = layout.buildDirectory.dir("compat-stubs")
     options.release = 17
+    // the root project has no java plugin, so these have no convention value (the task fails without them)
+    sourceCompatibility = "17"
+    targetCompatibility = "17"
 }

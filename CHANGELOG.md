@@ -5,10 +5,17 @@
 - Minecraft 1.19.2 (Forge), for Embeddium 0.3 packs such as Valhelsia 5
 - On Forge the settings pages come from Embeddium's own options API: Sodium Options API is not needed there
 - Settings from Rubidium Extra's `rubidium_extras.toml` are taken over the first time, when there is no
-  `sodiumextras-client.toml` yet (the zoom overlay, chunk fade-in and the JEI option are not part of this mod)
+  `sodiumextras-client.toml` yet (the zoom overlay and chunk fade-in are not part of this mod; Embeddium has the fade-in)
 - Zoom on Forge, as in Rubidium Extra: a key (C by default; hold, toggle or persistent), the mouse wheel changes the
   level, off/linear/smooth transition, lower mouse sensitivity and an optional cinematic camera. Its settings are on the
   Quality page and are taken over from Rubidium Extra
+- 1.19.2: a "Details" page, as in Sodium Extra: switches for animated textures (all, water, lava, fire, portals, other
+  blocks), particles (all, rain splashes, block breaking, block mining), the sky, stars, sun and moon, falling rain and
+  snow, and beacon beams
+- 1.19.2: "Hide JEI and EMI Until Searching" (Details page, shown when JEI or EMI is installed): the item lists of JEI
+  and EMI stay empty until something is typed into their search; a space shows everything. Taken over from Rubidium
+  Extra's "Hide JEI Until Searching"
+- Fixed the build of compile-time stubs for optional mods (dev/stubs)
 - Fixed a crash on start in big packs (Valhelsia 5): the darker Nether/End fog no longer needs one exact call in
   the fog code that other mods change
 
