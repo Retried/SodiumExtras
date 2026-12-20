@@ -103,6 +103,31 @@ public final class ExtrasConfig {
     public static final BoolValue fastLanguageReload = new BoolValue("others", "fastLanguageReload", true,
         "Toggles fast language reload", "Only the language is loaded again instead of every resource");
 
+    // recipe viewers (Forge only: mixin/client/JeiIngredientListMixin, mixin/client/EmiSearchSidebarMixin)
+    public static final BoolValue hideRecipeListUntilSearching = new BoolValue("others", "hideRecipeListUntilSearching", false,
+        "Hides the item list of JEI and EMI until something is typed into their search field", "A space shows every item");
+
+    // details (Forge only: mixin/client/AnimatedTextureMixin, ParticleEngineMixin, SkyMixin, BeaconRendererMixin)
+    public static final BoolValue animations = new BoolValue("details.animations", "enable", true,
+        "Animated textures (water, lava, fire, portals, other animated blocks)", "Off: every animated texture stays on its current frame");
+    public static final BoolValue animateWater = new BoolValue("details.animations", "water", true, "Animated water texture");
+    public static final BoolValue animateLava = new BoolValue("details.animations", "lava", true, "Animated lava texture");
+    public static final BoolValue animateFire = new BoolValue("details.animations", "fire", true, "Animated fire and soul fire textures");
+    public static final BoolValue animatePortal = new BoolValue("details.animations", "portal", true, "Animated nether portal texture");
+    public static final BoolValue animateBlocks = new BoolValue("details.animations", "blocks", true,
+        "Other animated block textures (sea lanterns, prismarine, magma, modded machines...)");
+    public static final BoolValue particles = new BoolValue("details.particles", "enable", true,
+        "Particles", "Off: no particles at all, whatever the vanilla Particles setting is");
+    public static final BoolValue rainSplashParticles = new BoolValue("details.particles", "rainSplash", true, "Rain splashes on the ground");
+    public static final BoolValue blockBreakParticles = new BoolValue("details.particles", "blockBreak", true, "Particles when a block is broken");
+    public static final BoolValue blockHitParticles = new BoolValue("details.particles", "blockHit", true, "Particles while a block is being mined");
+    public static final BoolValue sky = new BoolValue("details.sky", "sky", true, "The sky (off: only the fog color behind the world)");
+    public static final BoolValue stars = new BoolValue("details.sky", "stars", true, "Stars at night");
+    public static final BoolValue sun = new BoolValue("details.sky", "sun", true, "The sun");
+    public static final BoolValue moon = new BoolValue("details.sky", "moon", true, "The moon");
+    public static final BoolValue weather = new BoolValue("details", "weather", true, "Rain and snow falling (the sound stays)");
+    public static final BoolValue beaconBeams = new BoolValue("details", "beaconBeams", true, "Beacon beams");
+
     // zoom (Forge only: the key, events and mixin are in feature/Zoom)
     public static final EnumValue<ZoomKeyMode> zoomKeyMode = new EnumValue<>("zoom", "keyMode", ZoomKeyMode.HOLD,
         "How the zoom key works", "HOLD - zoom while the key is held", "TOGGLE - press to zoom in, press again to zoom out",
@@ -417,7 +442,7 @@ public final class ExtrasConfig {
     }
 
     /**
-     * Rubidium Extra's settings, as far as this mod has them (the zoom overlay, chunk fade-in and the JEI option are not here).
+     * Rubidium Extra's settings, as far as this mod has them (the zoom overlay and chunk fade-in are not here: Embeddium has the fade-in).
      * Rubidium Extra's names: [Settings.Misc], [Settings."FPS Counter"], [Settings."Entity Distance"], [Settings."True Darkness"].
      */
     static void importRubidiumExtras(List<String> lines) {
@@ -428,6 +453,7 @@ public final class ExtrasConfig {
         take(old, misc + "Cloud Height [Raw, Default 256]", cloudsHeight);
         take(old, misc + "Render Fog", fog);
         take(old, misc + "Use Borderless Fullscreen", fullScreen);
+        take(old, misc + "Hide JEI Until Searching", hideRecipeListUntilSearching);
         take(old, fps + "Display FPS Counter (OFF, SIMPLE, ADVANCED)", fpsDisplayMode);
         take(old, fps + "FPS Counter Distance", fpsDisplayMargin);
         take(old, distance + "Enable Max Distance Checks", entityDistanceCulling);

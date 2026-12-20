@@ -17,6 +17,7 @@ public final class SodiumExtrasClient {
         if (Platform.get().isModLoaded(forge ? "embeddium" : "sodium_options_api")) {
             try {
                 Class.forName(pages).getMethod("register").invoke(null);
+                if (forge) registerDetailsPage();
             } catch (ReflectiveOperationException | LinkageError e) {
                 SodiumExtras.LOG.warn("Could not add the settings pages to the video settings", e);
             }
@@ -25,5 +26,16 @@ public final class SodiumExtrasClient {
         }
 
         SodiumExtras.LOG.info("{} client ready", SodiumExtras.NAME);
+    }
+
+    // The "Details" page: only built for 1.19.2 (the class is missing on the other targets).
+    private static void registerDetailsPage() throws ReflectiveOperationException {
+        Class<?> details;
+        try {
+            details = Class.forName("toni.sodiumextras.compat.EmbeddiumDetailsPage");
+        } catch (ClassNotFoundException e) {
+            return;
+        }
+        details.getMethod("register").invoke(null);
     }
 }
