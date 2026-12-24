@@ -21,6 +21,7 @@
 - Fixed the build of compile-time stubs for optional mods (dev/stubs)
 - Fixed a crash on start in big packs (Valhelsia 5): the darker Nether/End fog no longer needs one exact call in
   the fog code that other mods change
+- Forge: the mod's logo is shown in the video settings and the mod list again, without an error in the log
 
 ## 2.0.1
 
