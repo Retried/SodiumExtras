@@ -11,4 +11,5 @@ mod. The tweaks get pages in the video settings through Embeddium's own options 
 Settings are stored in `config/sodiumextras-client.toml`; a pack coming from Rubidium Extra keeps its settings, which are
 read once from `config/rubidium_extras.toml`.
 
-Build every target with `./gradlew dist`. See `CHANGELOG.md` for changes.
+Build every target with `./gradlew dist`. See `CHANGELOG.md` for changes. A new `mod.version` on `main` is released
+for 1.19.2 by CI (`.github/workflows/auto-release.yml`).
